@@ -8,12 +8,26 @@ struct Node {
     struct Node* right;
 };
 
-// Create a new node
-struct Node* createNode(int data) {
-    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
-    newNode->data = data;
-    newNode->left = newNode->right = NULL;
-    return newNode;
+// Create a new node (recursive input)
+struct Node* create_node() {
+    int x;
+    printf("Enter data (give -1 for no node): ");
+    scanf("%d", &x);
+
+    if (x == -1) {
+        return NULL;
+    }
+
+    struct Node* new_node = (struct Node*)malloc(sizeof(struct Node));
+    new_node->data = x;
+
+    printf("Enter left child of %d:", x);
+    new_node->left = create_node();
+
+    printf("Enter right child of %d:", x);
+    new_node->right = create_node();
+
+    return new_node;
 }
 
 // Preorder Traversal (Root -> Left -> Right)
@@ -41,33 +55,19 @@ void postorder(struct Node* root) {
 }
 
 int main() {
-    // Create tree nodes
-    struct Node* root = createNode(1);
-    root->left = createNode(2);
-    root->right = createNode(3);
-    root->left->left = createNode(4);
-    root->left->right = createNode(5);
-    root->right->left = createNode(6);
-    root->right->right = createNode(7);
+    struct Node* root = NULL;
 
-    /*
-            1
-           / \
-          2   3
-         / \ / \
-        4  5 6  7
-    */
+    root = create_node();
 
-    printf("Preorder Traversal: ");
+    printf("\nPreorder Traversal: ");
     preorder(root);
-    printf("\n");
 
-    printf("Inorder Traversal: ");
+    printf("\nInorder Traversal: ");
     inorder(root);
-    printf("\n");
 
-    printf("Postorder Traversal: ");
+    printf("\nPostorder Traversal: ");
     postorder(root);
+
     printf("\n");
 
     return 0;
